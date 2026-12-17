@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Фільмотека — каталог фільмів{% endblock %}
+{% block body %}
+<section class="hero">
+    <p class="eyebrow">КОЛЕКЦІЯ КІНО</p>
+    <h1>Історії, які<br><em>залишаються з нами.</em></h1>
+    <p class="lead">Невелика фільмотека для пошуку улюбленого кіно.</p>
+    <div class="stats"><strong>{{ films|length }}</strong><span>фільмів у каталозі</span><strong>{{ genres|length }}</strong><span>жанрів</span></div>
+</section>
+<div class="section-heading"><div><p class="eyebrow">ДОБІРКА</p><h2>Усі фільми</h2></div></div>
+<div class="genre-list">
+    <a class="genre-chip active" href="{{ path('app_home') }}">Усі жанри</a>
+    {% for genre in genres %}<a class="genre-chip" href="{{ path('app_genre_show', {id: genre.id}) }}">{{ genre.name }}</a>{% endfor %}
+</div>
+<div class="film-grid">
+{% for film in films %}
+    <a class="film-card" href="{{ path('app_film_show', {id: film.id}) }}">
+        <div class="poster">
+            {% if film.posterUrl %}<img src="{{ film.posterUrl }}" alt="{{ film.title }}">{% else %}<span>FILMOTECA<br><b>{{ film.year }}</b></span>{% endif %}
+            <span class="poster-rating">{% if film.rating %}★ {{ film.rating }}{% else %}КІНО{% endif %}</span>
+        </div>
+        <div class="film-meta"><span>{{ film.year }} · {{ film.genre.name }}</span><h3>{{ film.title }}</h3><p>{{ film.director }}</p></div>
+    </a>
+{% else %}<p>Каталог поки порожній. Додайте фільми через адмін-панель.</p>{% endfor %}
+</div>
+{% endblock %}

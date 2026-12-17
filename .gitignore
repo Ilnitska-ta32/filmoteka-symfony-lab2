@@ -1,0 +1,25 @@
+/vendor/
+/var/
+/.env.local
+.env.*.local
+.phpunit.result.cache
+/public/bundles/
+/public/uploads/
+/.idea/
+/.vscode/
+.env.dev
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/

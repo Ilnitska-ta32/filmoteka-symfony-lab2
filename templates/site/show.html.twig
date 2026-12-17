@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ film.title }} — Filmoteca{% endblock %}
+{% block body %}
+<a class="back-link" href="{{ path('app_home') }}">← Назад до каталогу</a>
+<article class="detail">
+    <div class="detail-poster">
+        {% if film.posterUrl %}<img src="{{ film.posterUrl }}" alt="{{ film.title }}">{% else %}<span>FILMOTECA<br><b>{{ film.year }}</b></span>{% endif %}
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ film.year }} · {{ film.genre.name }}</p>
+        <h1>{{ film.title }}</h1><p class="director">Режисер: {{ film.director }}</p>
+        {% if film.rating %}<p class="rating">★ {{ film.rating }} / 10</p>{% endif %}
+        <p class="description">{{ film.description ?: 'Опис цього фільму ще не додано.' }}</p>
+        <p class="availability">{{ film.available ? '● Доступний у колекції' : '● Наразі недоступний' }}</p>
+        <a class="genre-chip" href="{{ path('app_genre_show', {id: film.genre.id}) }}">Ще фільми жанру {{ film.genre.name }}</a>
+    </div>
+</article>
+{% endblock %}

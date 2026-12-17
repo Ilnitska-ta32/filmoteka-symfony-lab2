@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Вхід адміністратора — Filmoteca{% endblock %}
+{% block body %}
+<div class="login-wrap"><form method="post" class="login-card">
+    <p class="eyebrow">ЗАКРИТИЙ РОЗДІЛ</p><h1>Вхід адміністратора</h1>
+    {% if error %}<div class="alert">Неправильний email або пароль.</div>{% endif %}
+    <label>Email<input type="email" name="_username" value="{{ last_username }}" required autofocus></label>
+    <label>Пароль<input type="password" name="_password" required></label>
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+    <button class="primary" type="submit">Увійти</button>
+</form></div>
+{% endblock %}

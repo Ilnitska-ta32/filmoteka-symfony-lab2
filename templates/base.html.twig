@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Filmoteca{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="{{ path('app_home') }}">FILMOTECA<span>.</span></a>
+    <nav><a href="{{ path('app_home') }}">Каталог</a><a href="{{ path('app_login') }}">Адміністратор</a></nav>
+</header>
+<main class="container">{% block body %}{% endblock %}</main>
+<footer>Filmoteca · Навчальний Symfony-проєкт</footer>
+</body>
+</html>
